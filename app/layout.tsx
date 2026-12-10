@@ -11,8 +11,8 @@ const description =
   "Move your cursor to melt the armor and reveal Doom underneath. A liquid mask reveal fan study by fuwad.design, built with Next.js, React Three Fiber, GLSL and GSAP.";
 
 export const metadata: Metadata = {
-  // set NEXT_PUBLIC_SITE_URL to the live domain so share images get absolute URLs
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  // absolute base for share-image URLs (override with NEXT_PUBLIC_SITE_URL)
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://doom.byfu.app"),
   title,
   description,
   openGraph: { title, description, type: "website", siteName: "fuwad.design" },
