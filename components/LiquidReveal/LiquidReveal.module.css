@@ -1,0 +1,47 @@
+.root {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+
+/* z 0 — base image (also the fallback if WebGL is unavailable) */
+.front {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  will-change: transform;
+}
+
+/* z 1 — liquid reveal */
+.canvas {
+  position: absolute !important;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* z 2 — UI stays above the mask; only real controls take the pointer,
+   so hovering text still drives the liquid underneath. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.overlay :global(a),
+.overlay :global(button),
+.overlay :global(input),
+.overlay :global([data-interactive]) {
+  pointer-events: auto;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

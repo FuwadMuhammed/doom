@@ -1,0 +1,14 @@
+:root {
+  --paper: #FBF3E4;
+  --ink: #1A0D08;
+  --muted: #6B5A4E;
+  --ember: #C8341E;
+  --gold: #E9A23B;
+  --doom: #1F5A3A;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font-family: var(--font-sans), system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 6px; }

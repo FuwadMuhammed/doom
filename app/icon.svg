@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- two sides: Iron red / Doom green, split by a liquid curve -->
+  <defs><clipPath id="c"><circle cx="32" cy="32" r="30"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="64" height="64" fill="#B3201C"/>
+    <path d="M64 0 L64 64 L22 64 C30 54 18 44 28 34 C38 24 30 12 40 0 Z" fill="#0E2417"/>
+    <path d="M40 0 C30 12 38 24 28 34 C18 44 30 54 22 64" fill="none" stroke="#2BFF6E" stroke-width="3"/>
+  </g>
+  <circle cx="32" cy="32" r="30" fill="none" stroke="#0E2417" stroke-opacity=".25" stroke-width="2"/>
+</svg>

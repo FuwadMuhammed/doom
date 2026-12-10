@@ -1,0 +1,11 @@
+.dot {
+  position: fixed; left: 0; top: 0; z-index: 100;
+  width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  background: #000; pointer-events: none;
+  transition: opacity .2s;
+}
+.dot[data-state="hidden"] { opacity: 0; }
+
+/* the native arrow is hidden everywhere except over things you can click */
+.hideNative, .hideNative * { cursor: none; }
+.hideNative a, .hideNative button, .hideNative input, .hideNative [data-interactive] { cursor: pointer; }

@@ -1,0 +1,34 @@
+/* one size throughout; hierarchy from weight and colour only */
+.placard {
+  position: absolute; z-index: 5;
+  left: clamp(16px, 3.5vw, 56px); bottom: clamp(14px, 2.5vw, 28px);
+  width: 210px; padding: 10px 12px;
+  border: 1px solid rgba(20, 18, 18, .14); border-radius: 4px;
+  background: rgba(240, 239, 244, .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  color: rgba(20, 18, 18, .55);
+}
+.placard, .placard p, .placard a, .placard button {
+  font-family: var(--font-sans), sans-serif; font-size: 10px; line-height: 1.5; letter-spacing: 0;
+}
+.placard p { margin: 0; }
+.title { font-weight: 600; color: rgba(20, 18, 18, .85); }
+.artist { margin-top: 6px !important; padding-top: 6px; border-top: 1px solid rgba(20, 18, 18, .12); }
+
+.link { display: inline-flex; align-items: center; gap: 4px; color: rgba(20, 18, 18, .82); font-weight: 600; text-decoration: none; }
+.link:hover, .link:focus-visible { color: #B3201C; text-decoration: underline; text-underline-offset: 2px; }
+.icon { width: 10px; height: 10px; flex: none; }
+
+.toggle {
+  padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.toggle:hover, .toggle:focus-visible { color: #141212; }
+
+.more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s ease, opacity .25s ease; }
+.more > div { overflow: hidden; }
+.more[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+.legal { padding-top: 6px; color: rgba(20, 18, 18, .6); }
+.legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.legal a:hover, .legal a:focus-visible { color: #141212; }
+
+.srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
