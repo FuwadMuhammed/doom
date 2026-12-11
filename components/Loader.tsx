@@ -40,7 +40,12 @@ export default function Loader() {
   useEffect(() => {
     if (done < total) return;
     const wait = Math.max(0, MIN_MS - (performance.now() - shown.current)) + 250;
-    const t1 = setTimeout(() => setHidden(true), wait);
+    const t1 = setTimeout(() => {
+      setHidden(true);
+      // the hero animates in while this fades out
+      (window as unknown as { __loaderDone?: boolean }).__loaderDone = true;
+      dispatchEvent(new Event("loader:done"));
+    }, wait);
     const t2 = setTimeout(() => setGone(true), wait + 900);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [done, total]);

@@ -138,7 +138,7 @@ export async function paintSide(
     ctx.fillRect(0, 0, w, h);
   }
 
-  // ── Image frame with feathered top/side edges (same math on both layers)
+  // ── Image frame (both renders are cutouts) with feathered side edges (same math on both layers)
   {
     const tr = ctx.getTransform();
     const sx = tr.a, sy = tr.d;
@@ -158,12 +158,6 @@ export async function paintSide(
     gx.addColorStop(1 - side, "#000");
     gx.addColorStop(1, "rgba(0,0,0,0)");
     o.fillStyle = gx;
-    o.fillRect(0, 0, off.width, off.height);
-    const gy = o.createLinearGradient(0, 0, 0, off.height);
-    gy.addColorStop(0, "rgba(0,0,0,0)");
-    gy.addColorStop(0.12, "#000");
-    gy.addColorStop(1, "#000");
-    o.fillStyle = gy;
     o.fillRect(0, 0, off.width, off.height);
     ctx.drawImage(off, L.frame.x, L.frame.y, L.frame.w, L.frame.h);
   }

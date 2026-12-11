@@ -23,7 +23,16 @@ export default function Hero() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from("[data-anim=stage]", { opacity: 0, y: 24, duration: 1.4, ease: "expo.out" });
+        // held hidden under the loader, then eased in as the loader fades out
+        gsap.set("[data-anim]", { opacity: 0 });
+        gsap.set("[data-anim=stage]", { y: 28, scale: 1.015 });
+        const play = () => {
+          gsap.to("[data-anim=contours]", { opacity: 1, duration: 2.2, ease: "power2.out" });
+          gsap.to("[data-anim=stage]", { opacity: 1, y: 0, scale: 1, duration: 1.6, ease: "expo.out", delay: 0.1 });
+        };
+        if ((window as unknown as { __loaderDone?: boolean }).__loaderDone) play();
+        else addEventListener("loader:done", play, { once: true });
+        return () => removeEventListener("loader:done", play);
       });
       return () => mm.revert();
     },
@@ -34,7 +43,9 @@ export default function Hero() {
     <section ref={scope} className={styles.hero}>
       <h1 className={styles.srOnly}>Iron Man — and, beneath the armor, Doom</h1>
       {/* moving contour lines; the back layer draws the same lines in Doom green */}
-      <ContourField color="#1A0D08" opacity={0.13} />
+      <div data-anim="contours" className={styles.stage}>
+        <ContourField color="#1A0D08" opacity={0.13} />
+      </div>
       <div data-anim="stage" className={styles.stage}>
         <LiquidReveal
           className={styles.reveal}
