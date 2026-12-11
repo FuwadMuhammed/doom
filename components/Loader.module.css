@@ -1,0 +1,42 @@
+.loader {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center;
+  background: #F0EFF4; /* same as the hero backdrop, so the hand-off is seamless */
+  transition: opacity .8s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .8s;
+}
+.loader[data-hidden="true"] { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.center {
+  display: grid; justify-items: center; gap: 14px;
+  transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+}
+.loader[data-hidden="true"] .center { transform: translateY(-12px); }
+
+.eyebrow {
+  margin: 0; color: #B3201C;
+  font: 500 12px var(--font-mono), ui-monospace, monospace; letter-spacing: 1.8px;
+}
+.pct {
+  margin: 0; color: #B3201C; line-height: .9;
+  font: 400 clamp(72px, 12vw, 140px) var(--font-display), Impact, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.sign { font-size: .42em; margin-left: .06em; vertical-align: top; opacity: .55; }
+
+.track { width: 180px; height: 2px; background: rgba(179, 32, 28, .16); overflow: hidden; border-radius: 2px; }
+.bar { display: block; height: 100%; background: #B3201C; transform: scaleX(0); transform-origin: left; }
+
+.note {
+  position: absolute; left: 0; right: 0; bottom: clamp(20px, 5vh, 44px);
+  margin: 0 auto; padding: 0 24px; max-width: 560px; text-align: center;
+  color: rgba(20, 18, 18, .55);
+  font: 400 13px/1.5 var(--font-sans), system-ui, sans-serif;
+}
+.noteStrong { color: rgba(20, 18, 18, .85); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .loader, .center { transition-duration: .01s; }
+}
+
+.touch { display: none; }
+@media (hover: none) { .desk { display: none; } .touch { display: inline; } }

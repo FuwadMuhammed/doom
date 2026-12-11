@@ -1,6 +1,7 @@
 import CreditPlacard from "@/components/CreditPlacard";
 import DotCursor from "@/components/DotCursor";
 import Hero from "@/components/Hero";
+import Loader from "@/components/Loader";
 import styles from "./page.module.css";
 
 export default function Page() {
@@ -9,6 +10,7 @@ export default function Page() {
       <Hero />
       <CreditPlacard />
       <DotCursor />
+      <Loader />
     </main>
   );
 }

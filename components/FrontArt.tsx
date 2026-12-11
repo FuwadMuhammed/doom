@@ -22,6 +22,9 @@ export default function FrontArt() {
       if (id !== token) return; // a newer resize won
       canvas.width = off.width; canvas.height = off.height;
       canvas.getContext("2d")!.drawImage(off, 0, 0);
+      // tell the loader the first frame is on screen
+      (window as unknown as { __artReady?: boolean }).__artReady = true;
+      dispatchEvent(new Event("art:ready"));
     };
     let t: ReturnType<typeof setTimeout>;
     const ro = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(paint, 60); });
