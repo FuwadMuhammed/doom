@@ -5,7 +5,8 @@ import gsap from "gsap";
 import { useCallback, useRef } from "react";
 import LiquidReveal, { type PaintBack } from "./LiquidReveal";
 import FrontArt from "./FrontArt";
-import { paintSide } from "./versusArt";
+import ContourField from "./ContourField";
+import { DOOM_GREEN, paintSide } from "./versusArt";
 import styles from "./Hero.module.css";
 
 gsap.registerPlugin(useGSAP);
@@ -14,7 +15,7 @@ export default function Hero() {
   const scope = useRef<HTMLElement>(null);
 
   const paintBack = useCallback<PaintBack>(
-    (ctx, { width, height }) => paintSide(ctx, width, height, "back"),
+    (ctx, { width, height }) => paintSide(ctx, width, height, "back", { transparentBack: true }),
     [],
   );
 
@@ -32,6 +33,8 @@ export default function Hero() {
   return (
     <section ref={scope} className={styles.hero}>
       <h1 className={styles.srOnly}>Iron Man — and, beneath the armor, Doom</h1>
+      {/* moving contour lines; the back layer draws the same lines in Doom green */}
+      <ContourField color="#1A0D08" opacity={0.13} />
       <div data-anim="stage" className={styles.stage}>
         <LiquidReveal
           className={styles.reveal}
@@ -45,6 +48,7 @@ export default function Hero() {
           rimGlow={1.15}
           sparkle={0.8}
           wobble={1}
+          contours={{ backdrop: DOOM_GREEN, color: "#5FD38D", opacity: 0.22 }}
           autoplay="touch"
           autoplayCenter={{ x: 0.5, y: 0.52 }}
         />

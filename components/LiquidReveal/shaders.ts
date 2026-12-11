@@ -158,7 +158,30 @@ export const advectFrag = /* glsl */ `
   }
 `;
 
-const simplex3 = /* glsl */ `
+/**
+ * Topographic contour lines of a slowly drifting noise field.
+ * topo(px, h, t): px = position in CSS px, h = container height in px, t = seconds.
+ * Returns line coverage 0..1, ~1px wide at any zoom (distance measured in px via the field's slope).
+ */
+export const topoGLSL = /* glsl */ `
+  float topoField(vec2 q, float t) {
+    return snoise(vec3(q * 0.62, t * 0.05)) + 0.45 * snoise(vec3(q * 1.25 + 9.2, t * 0.075 + 3.0));
+  }
+  float topo(vec2 px, float h, float t) {
+    const float LEVELS = 6.0;
+    vec2 q = px / h;
+    float e = 1.0 / h;
+    float v  = topoField(q, t) * LEVELS;
+    float vx = topoField(q + vec2(e, 0.0), t) * LEVELS;
+    float vy = topoField(q + vec2(0.0, e), t) * LEVELS;
+    float slope = max(length(vec2(vx - v, vy - v)), 1e-4); // level change per px
+    float f = fract(v);
+    float d = min(f, 1.0 - f) / slope;                     // px to the nearest line
+    return 1.0 - smoothstep(0.35, 1.15, d);
+  }
+`;
+
+export const simplex3 = /* glsl */ `
   // 3D simplex noise — Ian McEwan, Ashima Arts (MIT)
   vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
   vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
@@ -234,8 +257,13 @@ export const compositeFrag = /* glsl */ `
   uniform vec2 uRes;            // container size, px
   uniform float uPixel;         // >0: pixelate the mask into blocks this many px wide
   uniform float uHalftone;      // >0: halftone-dot mask, cell size in px
+  uniform float uClock;         // wall-clock seconds (shared with the front ContourField)
+  uniform float uTopoOn;        // 1: back layer is drawn over a backdrop with moving contour lines
+  uniform vec3 uBackdrop;       // colour under the back layer's transparent parts
+  uniform vec4 uTopo;           // contour line colour (rgb) + opacity (a)
 
   ${simplex3}
+  ${topoGLSL}
 
   vec2 coverUv(vec2 uv) {
     // zoom around centre, then parallax, then object-fit: cover with object-position
@@ -312,6 +340,12 @@ export const compositeFrag = /* glsl */ `
     if (mask < 0.002 && outer < 0.002) { gl_FragColor = vec4(0.0); return; }
 
     vec4 img = texture2D(uImage, coverUv(vUv));
+    if (uTopoOn > 0.5) {
+      // screen-locked contour lines under the back art (lines up with the front's ContourField)
+      float ln = topo(vUv * uRes, uRes.y, uClock) * uTopo.a;
+      vec3 bd = mix(uBackdrop, uTopo.rgb, ln);
+      img = vec4(mix(bd, img.rgb, img.a), 1.0);
+    }
 
     // inside: darken toward the edge, with a hairline of light right at it
     vec3 colIn = img.rgb * (1.0 - 0.5 * inner * step(0.001, uRimGlow));

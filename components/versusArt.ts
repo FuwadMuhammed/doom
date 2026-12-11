@@ -108,6 +108,7 @@ export async function paintSide(
   w: number,
   h: number,
   side: Side,
+  opts: { transparentBack?: boolean } = {},
 ) {
   const a = ART[side];
   const display = cssFont("--font-display", "Impact, sans-serif");
@@ -123,9 +124,12 @@ export async function paintSide(
   const L = layout(w, h);
 
   // ── Backdrop. The back layer must be opaque so the liquid fully hides the front's text/badge.
+  // With transparentBack the reveal shader lays DOOM_GREEN + contour lines underneath instead.
   if (side === "back") {
-    ctx.fillStyle = DOOM_GREEN;
-    ctx.fillRect(0, 0, w, h);
+    if (!opts.transparentBack) {
+      ctx.fillStyle = DOOM_GREEN;
+      ctx.fillRect(0, 0, w, h);
+    }
     // soft glow behind the figure so the dark world still has depth
     const g = ctx.createRadialGradient(w / 2, L.frame.y + L.frame.h * 0.42, 0, w / 2, L.frame.y + L.frame.h * 0.42, Math.max(w, h) * 0.6);
     g.addColorStop(0, "rgba(46,110,72,.55)");

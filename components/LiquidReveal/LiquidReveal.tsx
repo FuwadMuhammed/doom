@@ -60,6 +60,11 @@ export type LiquidRevealProps = {
   sparkle?: number;
   /** Large, slow lobes on the outline (0–1). Makes blobs bulge instead of staying round. */
   wobble?: number;
+  /**
+   * Moving topographic contour lines behind the back art. The back layer is then painted
+   * over `backdrop`; leave its background transparent (paintBack) so the lines show.
+   */
+  contours?: { backdrop: string; color: string; opacity: number };
   /** "fluid" (default): stable-fluids ink. "bubbles": circles spawn along the cursor path. */
   mode?: "fluid" | "bubbles";
   /** Bubbles mode only: "crisp" hard discs, or "goo" merging metaballs. */
@@ -141,6 +146,7 @@ export default function LiquidReveal({
   rimGlow = 1,
   sparkle = 0.5,
   wobble = 0,
+  contours,
   mode = "fluid",
   bubbleStyle = "crisp",
   pixelate = 0,
@@ -167,8 +173,11 @@ export default function LiquidReveal({
   // Settings the render loop reads every frame (no re-render needed when sliders move)
   const rim = { color: hexToRgb(rimColor), width: rimWidth, glow: rimColor ? rimGlow : 0, sparkle };
   const look = { wobble, mode, bubbleStyle, pixelate, halftone };
-  const settings = useRef({ size, feather, grain, swirl, returnDuration, parallax, focus, reduced, rim, look });
-  settings.current = { size, feather, grain, swirl, returnDuration, parallax, focus, reduced, rim, look };
+  const topo = contours
+    ? { on: 1, backdrop: hexToRgb(contours.backdrop), color: hexToRgb(contours.color), opacity: contours.opacity }
+    : { on: 0, backdrop: [0, 0, 0] as [number, number, number], color: [0, 0, 0] as [number, number, number], opacity: 0 };
+  const settings = useRef({ size, feather, grain, swirl, returnDuration, parallax, focus, reduced, rim, look, topo });
+  settings.current = { size, feather, grain, swirl, returnDuration, parallax, focus, reduced, rim, look, topo };
 
   useEffect(() => {
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
@@ -367,6 +376,7 @@ type Settings = {
   returnDuration: number; parallax: number; focus: { x: number; y: number }; reduced: boolean;
   rim: { color: [number, number, number]; width: number; glow: number; sparkle: number };
   look: { wobble: number; mode: "fluid" | "bubbles"; bubbleStyle: BubbleStyle; pixelate: number; halftone: number };
+  topo: { on: number; backdrop: [number, number, number]; color: [number, number, number]; opacity: number };
 };
 
 /** "#2BFF6E" → [r,g,b] in 0..1, untouched by three's colour management (the shader outputs sRGB as-is). */
@@ -422,6 +432,10 @@ function LiquidLayer({
         uRes: { value: new THREE.Vector2(1, 1) },
         uPixel: { value: 0 },
         uHalftone: { value: 0 },
+        uClock: { value: 0 },
+        uTopoOn: { value: 0 },
+        uBackdrop: { value: new THREE.Vector3() },
+        uTopo: { value: new THREE.Vector4() },
       },
       depthTest: false,
       depthWrite: false,
@@ -549,6 +563,10 @@ function LiquidLayer({
     u.uRes.value.set(Math.max(1, L.w), h);
     u.uPixel.value = S.look.pixelate;
     u.uHalftone.value = S.look.halftone;
+    u.uClock.value = S.reduced ? 0 : (performance.now() / 1000) % 100000;
+    u.uTopoOn.value = S.topo.on;
+    u.uBackdrop.value.set(...S.topo.backdrop);
+    u.uTopo.value.set(...S.topo.color, S.topo.opacity);
 
     gl.setRenderTarget(null);
     gl.setClearColor(0x000000, 0);
