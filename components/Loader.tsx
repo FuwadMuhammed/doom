@@ -56,7 +56,7 @@ export default function Loader() {
       <p className={styles.note}>
         <span className={styles.noteStrong}>Best experienced on desktop.</span>{" "}
         <span className={styles.desk}>Move your cursor across the armor to melt it.</span>
-        <span className={styles.touch}>On touch, drag across the armor to melt it.</span>
+        <span className={styles.touch}>Drag across the armor to melt it.</span>
       </p>
     </div>
   );

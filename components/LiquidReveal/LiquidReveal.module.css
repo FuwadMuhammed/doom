@@ -2,7 +2,7 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  touch-action: pan-y;
+  touch-action: none; /* a drag drives the liquid, never scrolls or zooms the page */
 }
 
 /* z 0 — base image (also the fallback if WebGL is unavailable) */

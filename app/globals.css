@@ -8,6 +8,8 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--paper); color: var(--ink); }
+/* one-screen piece: nothing to scroll, no rubber-band or pull-to-refresh on any browser */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 body { font-family: var(--font-sans), system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
