@@ -16,8 +16,6 @@ export default function Loader() {
   const [hidden, setHidden] = useState(false);
   const [gone, setGone] = useState(false);
   const shown = useRef(0);
-  const pctRef = useRef<HTMLSpanElement>(null);
-  const barRef = useRef<HTMLSpanElement>(null);
   const total = ASSETS.length + 2; // + fonts + first paint
 
   useEffect(() => {
@@ -39,21 +37,6 @@ export default function Loader() {
     return () => { alive = false; removeEventListener("art:ready", onReady); clearTimeout(bail); };
   }, [total]);
 
-  // ease the number toward the real progress so it never jumps
-  useEffect(() => {
-    let raf = 0, cur = 0;
-    const target = () => Math.min(1, done / total);
-    const loop = () => {
-      cur += (target() - cur) * 0.12;
-      if (target() >= 1 && cur > 0.995) cur = 1;
-      if (pctRef.current) pctRef.current.textContent = String(Math.round(cur * 100)).padStart(2, "0");
-      if (barRef.current) barRef.current.style.transform = `scaleX(${cur})`;
-      if (cur < 1) raf = requestAnimationFrame(loop);
-    };
-    loop();
-    return () => cancelAnimationFrame(raf);
-  }, [done, total]);
-
   useEffect(() => {
     if (done < total) return;
     const wait = Math.max(0, MIN_MS - (performance.now() - shown.current)) + 250;
@@ -65,11 +48,6 @@ export default function Loader() {
   if (gone) return null;
   return (
     <div className={styles.loader} data-hidden={hidden} role="status" aria-live="polite" aria-busy={!hidden}>
-      <div className={styles.center}>
-        <p className={styles.eyebrow}>MARK LXXXV · SUITING UP</p>
-        <p className={styles.pct}><span ref={pctRef}>00</span><span className={styles.sign}>%</span></p>
-        <span className={styles.track}><span ref={barRef} className={styles.bar} /></span>
-      </div>
       <p className={styles.note}>
         <span className={styles.noteStrong}>Best experienced on desktop.</span>{" "}
         <span className={styles.desk}>Move your cursor across the armor to melt it.</span>
